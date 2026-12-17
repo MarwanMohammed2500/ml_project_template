@@ -401,6 +401,8 @@ class Trainer:
                     )
                     self.early_stopper.load_best_model(self.model)
                     break
+        if self.early_stopper:
+            self.early_stopper.load_best_model(self.model)
 
         train_metrics_str = " | ".join(
             f"{' '.join(k.title().split('_'))}: {v:.2%}"
