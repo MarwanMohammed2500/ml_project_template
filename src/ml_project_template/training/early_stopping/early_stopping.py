@@ -36,7 +36,7 @@ class EarlyStopping:
                 self.early_stop = True
         else:
             self.best_score = score
-            self.best_model_state = model.state_dict()
+            self.best_model_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
             self.counter = 0
 
     def load_best_model(self, model: torch.nn.Module) -> None:
